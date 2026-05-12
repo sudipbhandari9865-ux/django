@@ -1,22 +1,41 @@
 from django.db import models
-'''
-charfieid()
-textdield()
-integerfield()
-floatfield()
-booleanfield()
-datafield()
-imagefield()
-'''
-# Create your models here.
-class Student(models.Model):
-    name = models.CharField(max_length=100)
-    age = models.IntegerField()
-    marks = models.IntegerField()
-    city= models.CharField(max_length=100,blank=True,null=True)
 
+# Create your models here.
+
+"""
+CharField()
+TextField()
+IntegerField()
+FloatField()
+BooleanField()
+DateField()
+ImageField()
+"""
+
+class Category(models.Model):
+    name = models.CharField(max_length=100)
 
     def __str__(self):
         return self.name
+
+class Product(models.Model):
+    name = models.CharField(max_length=100)
+    price = models.IntegerField()
+    quantity = models.IntegerField()
+    category = models.ForeignKey(Category, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.name
+
+
+# class Student(models.Model):
+#     name=models.CharField(max_length=100)
+#     student_class=models.CharField(max_length=100)
+#     roll=models.IntegerField()
+#     address=models.TextField()
+
+    # def __str__(self):
+    #     return self.name
+
     
 
